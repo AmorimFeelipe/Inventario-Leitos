@@ -1,0 +1,26 @@
+{
+  "name": "Consolida Leitos - SES-AM",
+  "short_name": "Consolida Leitos",
+  "description": "Consolida Leitos — capacidade instalada de leitos da rede SES-Amazonas.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#004D40",
+  "theme_color": "#004D40",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

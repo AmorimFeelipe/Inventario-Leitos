@@ -5,14 +5,35 @@
     <meta charset="utf-8" />
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>Inventário de Leitos - Capacidade Instalada - SES-AM</title>
-
+    <title>Consolida Leitos - SES-AM</title>
+    <meta name="description"
+        content="Consolida Leitos — consolidação da capacidade instalada de leitos da rede estadual de saúde do Amazonas." />
+    <meta name="theme-color" content="#004D40" id="theme-color-meta" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Consolida Leitos" />
     <link rel="manifest" href="manifest.json" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet" />
-
-
-    <link rel="stylesheet" href="styles.css?v=terminal">
+    <link rel="stylesheet" href="styles.css?v=mobile11">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("consolida-theme");
+                var theme = saved === "dark" || saved === "light"
+                    ? saved
+                    : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+                document.documentElement.setAttribute("data-theme", theme);
+                var meta = document.getElementById("theme-color-meta");
+                if (meta) meta.content = theme === "dark" ? "#0b1210" : "#004D40";
+            } catch (e) {}
+        })();
+    </script>
 </head>
 
 <body>
@@ -21,88 +42,372 @@
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <div class="brand">
-                <div class="brand-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="12" y1="5" x2="12" y2="19"></line>
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <path d="M3 21V7l9-4 9 4v14" />
+                        <path d="M9 21V12h6v9" />
+                        <path d="M9 12h6" />
                     </svg>
                 </div>
-                <span>Gestão Leitos</span>
+                <div class="brand-copy">
+                    <span class="brand-title">Consolida Leitos</span>
+                    <span class="brand-subtitle">Secretaria de Estado de Saúde · AM</span>
+                </div>
             </div>
-            <button class="close-sidebar-btn" id="close-sidebar">&times;</button>
+            <button type="button" class="close-sidebar-btn" id="close-sidebar" aria-label="Fechar menu">&times;</button>
         </div>
 
-        <nav class="nav-menu">
-            <div class="nav-item active" data-filter="all">🏢 Rede Completa</div>
-            <div class="nav-item" data-filter="Maternidade">👶 Maternidades</div>
-            <div class="nav-item" data-filter="HPS">🚑 HPS</div>
-            <div class="nav-item" data-filter="HPSC">🏥 HPSC</div>
-            <div class="nav-item" data-filter="Infantil">🧸 Infantil</div>
-            <div class="nav-item" data-filter="UPA">🩺 UPAs</div>
-            <div class="nav-item" data-filter="Fundação">🔬 Fundações</div>
-            <div class="nav-item" data-filter="SPA">🩹 SPAs</div>
+        <nav class="nav-menu" aria-label="Filtrar por categoria">
+            <div class="nav-item active" data-filter="all"><span class="nav-label">Rede Completa</span><span class="nav-count">0</span></div>
+            <div class="nav-item" data-filter="Maternidade"><span class="nav-label">Maternidades</span><span class="nav-count">0</span></div>
+            <div class="nav-item" data-filter="HPS"><span class="nav-label">HPS</span><span class="nav-count">0</span></div>
+            <div class="nav-item" data-filter="HPSC"><span class="nav-label">HPSC</span><span class="nav-count">0</span></div>
+            <div class="nav-item" data-filter="Infantil"><span class="nav-label">Infantil</span><span class="nav-count">0</span></div>
+            <div class="nav-item" data-filter="UPA"><span class="nav-label">UPAs</span><span class="nav-count">0</span></div>
+            <div class="nav-item" data-filter="Fundação"><span class="nav-label">Fundações</span><span class="nav-count">0</span></div>
+            <div class="nav-item" data-filter="SPA"><span class="nav-label">SPAs</span><span class="nav-count">0</span></div>
         </nav>
 
-        <button class="add-btn" id="add-unit-btn">+ Adicionar Unidade</button>
+        <button type="button" class="add-btn" id="add-unit-btn">Adicionar unidade</button>
     </aside>
 
     <div class="main-wrapper" id="main-wrapper">
-        <header class="top-header">
-            <div class="header-left">
-                <button class="menu-toggle" id="menu-toggle">☰</button>
+        <header class="top-header" id="top-header">
+            <div class="header-home-nav" id="header-home-nav">
+                <div class="header-left">
+                    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round">
+                            <line x1="4" y1="7" x2="20" y2="7" />
+                            <line x1="4" y1="12" x2="20" y2="12" />
+                            <line x1="4" y1="17" x2="20" y2="17" />
+                        </svg>
+                    </button>
 
-                <img src="image_28787b.png"
-                    onerror="this.style.display='none'; document.getElementById('text-fallback').style.display='block';"
-                    class="header-logo" alt="Logo" />
+                    <div class="header-brand">
+                        <div class="header-logo-wrap">
+                            <img src="images.png"
+                                onerror="this.style.display='none'; document.getElementById('text-fallback').hidden=false;"
+                                class="header-logo" alt="Secretaria de Saúde do Amazonas" />
+                        </div>
 
-                <span id="text-fallback"
-                    style="display:none; font-weight:800; font-size:16px; margin-right:10px; color:var(--accent-primary);">SES-AM</span>
+                        <div id="text-fallback" class="header-badge" hidden>SES-AM</div>
 
-                <span class="page-title">Total de Leitos</span>
+                        <div class="header-titles">
+                            <span class="page-title" id="page-title">Consolida Leitos</span>
+                            <span class="page-subtitle">Capacidade instalada consolidada</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <button type="button" class="btn-theme theme-toggle-trigger btn-theme-desktop" id="theme-toggle-desktop" aria-label="Ativar modo escuro" aria-pressed="false">
+                        <svg class="theme-icon theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                        </svg>
+                        <svg class="theme-icon theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2" />
+                            <path d="M12 20v2" />
+                            <path d="m4.93 4.93 1.41 1.41" />
+                            <path d="m17.66 17.66 1.41 1.41" />
+                            <path d="M2 12h2" />
+                            <path d="M20 12h2" />
+                            <path d="m6.34 17.66-1.41 1.41" />
+                            <path d="m19.07 4.93-1.41 1.41" />
+                        </svg>
+                        <span id="theme-toggle-desktop-label">Modo escuro</span>
+                    </button>
+                    <button type="button" class="btn-export" id="btn-export" aria-label="Exportar planilha">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3v12" />
+                            <path d="m7 10 5 5 5-5" />
+                            <path d="M5 21h14" />
+                        </svg>
+                        <span>Exportar</span>
+                    </button>
+                    <div class="sync-status" id="sync-status">Conectando...</div>
+                </div>
             </div>
 
-            <div class="header-right">
-                <button class="btn-export" id="btn-export">📥 <span
-                        style="display:none; @media(min-width:600px){display:inline}">Exportar</span></button>
-                <div style="font-size:11px; text-align:right; color: #64748b;" id="user-id-display">...</div>
+            <div class="header-table-nav" id="header-table-nav" hidden>
+                <button type="button" class="table-back-btn" id="table-back-btn" aria-label="Voltar para início">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 6-6 6 6 6" />
+                    </svg>
+                </button>
+                <h1 class="table-page-title">Tabela</h1>
+                <button type="button" class="btn-export btn-export-compact" id="btn-export-table" aria-label="Exportar planilha">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3v12" />
+                        <path d="m7 10 5 5 5-5" />
+                        <path d="M5 21h14" />
+                    </svg>
+                </button>
             </div>
         </header>
 
         <div class="content-area">
+            <h2 id="mobile-section-title" class="mobile-section-title">Visão geral</h2>
 
+            <div class="desktop-page-header" id="desktop-page-header">
+                <h1 class="desktop-section-title" id="desktop-section-title">Visão geral</h1>
+                <p class="desktop-page-subtitle">Capacidade instalada consolidada</p>
+            </div>
 
-            <div class="toolbar">
-                <div class="search-wrapper">
-                    <span class="search-icon">🔍</span>
-                    <input type="text" class="search-input" id="search-input"
-                        placeholder="Buscar unidade ou leito..." />
+            <div class="mobile-sticky-bar">
+                <div id="summary-bar" class="summary-bar" hidden>
+                    <div class="summary-item summary-units">
+                        <div class="summary-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21V12h6v9"/></svg>
+                        </div>
+                        <div class="summary-copy">
+                            <span class="summary-value" id="sum-units">0</span>
+                            <span class="summary-label">Unidades</span>
+                        </div>
+                    </div>
+                    <div class="summary-item summary-total">
+                        <div class="summary-icon" aria-hidden="true" title="Soma de todos os leitos">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8v12"/><path d="M2 12h18a2 2 0 0 1 2 2v6"/><path d="M2 17h20"/><path d="M6 8V6a2 2 0 0 1 2-2h2"/><path d="M6 12v5"/></svg>
+                        </div>
+                        <div class="summary-copy">
+                            <span class="summary-value" id="sum-total">0</span>
+                            <span class="summary-label">Total de leitos</span>
+                        </div>
+                    </div>
+                    <div class="summary-item summary-cad">
+                        <div class="summary-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+                        </div>
+                        <div class="summary-copy">
+                            <span class="summary-value" id="sum-cad">0</span>
+                            <span class="summary-label">Cadastrados CNES</span>
+                        </div>
+                    </div>
+                    <div class="summary-item summary-nc">
+                        <div class="summary-icon" aria-hidden="true" title="Leitos fora do CNES">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                        </div>
+                        <div class="summary-copy">
+                            <span class="summary-value" id="sum-nc">0</span>
+                            <span class="summary-label">Não cadastrados</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="toolbar">
+                    <div class="search-wrapper">
+                        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="m20 20-3.5-3.5" />
+                        </svg>
+                        <input type="search" class="search-input" id="search-input"
+                            placeholder="Buscar unidade ou tipo de leito." autocomplete="off" />
+                    </div>
+                    <button type="button" class="btn-filter-mobile" id="btn-filter-mobile" aria-label="Filtrar categorias">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" aria-hidden="true">
+                            <path d="M4 21v-7" />
+                            <path d="M4 10V3" />
+                            <path d="M12 21v-9" />
+                            <path d="M12 8V3" />
+                            <path d="M20 21v-5" />
+                            <path d="M20 12V3" />
+                            <path d="M2 10h4" />
+                            <path d="M10 8h4" />
+                            <path d="M18 12h4" />
+                        </svg>
+                    </button>
+                    <div class="toolbar-desktop-controls">
+                        <div class="sort-control">
+                            <span class="sort-control-label">Ordenar por:</span>
+                            <select id="sort-select" class="sort-select" aria-label="Ordenar unidades">
+                                <option value="total-desc">Total de leitos</option>
+                                <option value="name-asc">Nome (A-Z)</option>
+                                <option value="name-desc">Nome (Z-A)</option>
+                            </select>
+                        </div>
+                        <div class="view-toggle" id="view-toggle">
+                            <button type="button" class="view-toggle-btn active" data-view="grid" aria-label="Visualização em grade">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                            </button>
+                            <button type="button" class="view-toggle-btn" data-view="list" aria-label="Visualização em lista">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
+            <div id="list-section-header" class="list-section-header" hidden>
+                <span class="list-section-title">Unidades</span>
+                <span class="list-section-sort">Ordenar: Total de leitos</span>
+            </div>
 
-            <div id="loading-state" style="text-align:center; padding:40px;">Carregando dados...</div>
+            <div id="loading-state" class="loading-state">
+                <div class="loading-spinner" aria-hidden="true"></div>
+                <p>Carregando inventário...</p>
+            </div>
             <div id="grid-view" class="grid-view"></div>
+            <div id="table-view" class="table-view-mobile" hidden></div>
 
-            <div id="empty-state" style="display:none; text-align:center; padding:40px; color:#94a3b8;">Nenhuma unidade
-                encontrada.</div>
+            <div id="empty-state" class="empty-state" hidden>
+                <p id="empty-state-text">Nenhuma unidade encontrada.</p>
+                <button type="button" class="empty-state-btn" id="empty-add-btn">Cadastrar unidade</button>
+            </div>
+        </div>
+
+        <aside id="unit-drawer" class="unit-drawer" hidden aria-label="Detalhes da unidade">
+            <div class="unit-drawer-backdrop" id="unit-drawer-backdrop"></div>
+            <div class="unit-drawer-panel">
+                <div class="unit-drawer-header">
+                    <div>
+                        <h2 id="drawer-title">Unidade</h2>
+                        <span class="term-category" id="drawer-category">—</span>
+                    </div>
+                    <button type="button" class="modal-close" id="drawer-close" aria-label="Fechar">&times;</button>
+                </div>
+                <div class="unit-drawer-hero">
+                    <span class="unit-drawer-total" id="drawer-total">0</span>
+                    <span class="unit-drawer-total-label">Total de leitos</span>
+                </div>
+                <div class="unit-drawer-table">
+                    <div class="unit-drawer-table-head">
+                        <span>TIPO DE LEITO</span>
+                        <span>CADASTRADOS (CNES)</span>
+                    </div>
+                    <div class="unit-drawer-table-body" id="drawer-cad-body"></div>
+                </div>
+                <div class="unit-drawer-table unit-drawer-table-nc" id="drawer-nc-section" hidden>
+                    <div class="unit-drawer-table-head">
+                        <span>TIPO DE LEITO</span>
+                        <span>NÃO CADASTRADOS</span>
+                    </div>
+                    <div class="unit-drawer-table-body" id="drawer-nc-body"></div>
+                </div>
+                <div class="unit-drawer-footer">
+                    <span class="unit-drawer-updated" id="drawer-updated"></span>
+                    <div class="unit-drawer-actions">
+                        <button type="button" class="term-btn btn-edit" id="drawer-edit">Editar</button>
+                        <button type="button" class="term-btn btn-del" id="drawer-delete">Excluir</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <div id="unit-sheet" class="bottom-sheet" hidden>
+        <div class="bottom-sheet-backdrop" id="unit-sheet-backdrop"></div>
+        <div class="bottom-sheet-panel">
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <div class="sheet-header">
+                <div>
+                    <h3 id="sheet-title">Unidade</h3>
+                    <span class="term-category" id="sheet-category">—</span>
+                </div>
+                <button type="button" class="modal-close" id="sheet-close" aria-label="Fechar">&times;</button>
+            </div>
+            <div class="sheet-hero">
+                <div class="sheet-hero-total">
+                    <span class="sheet-hero-number" id="sheet-total">0</span>
+                    <span class="sheet-hero-label">Total de leitos</span>
+                </div>
+                <div class="sheet-stat-row">
+                    <div class="sheet-stat-box sheet-stat-cad">
+                        <span class="sheet-stat-value" id="sheet-cad">0</span>
+                        <span class="sheet-stat-label">Cadastrados CNES</span>
+                    </div>
+                    <div class="sheet-stat-box sheet-stat-nc">
+                        <span class="sheet-stat-value" id="sheet-nc">0</span>
+                        <span class="sheet-stat-label">Não cadastrados</span>
+                    </div>
+                </div>
+            </div>
+            <h4 class="sheet-types-title">Tipos de leitos</h4>
+            <div class="sheet-body" id="sheet-body"></div>
+            <p class="sheet-updated" id="sheet-updated"></p>
+            <div class="sheet-footer">
+                <button type="button" class="term-btn btn-edit" id="sheet-edit">Editar</button>
+                <button type="button" class="term-btn btn-del" id="sheet-delete">Excluir</button>
+            </div>
         </div>
     </div>
+
+    <div id="filter-sheet" class="bottom-sheet" hidden>
+        <div class="bottom-sheet-backdrop" id="filter-sheet-backdrop"></div>
+        <div class="bottom-sheet-panel bottom-sheet-panel-short">
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <div class="sheet-header">
+                <h3>Filtrar por categoria</h3>
+                <button type="button" class="modal-close" id="filter-sheet-close" aria-label="Fechar">&times;</button>
+            </div>
+            <div class="filter-chips" id="filter-chips"></div>
+        </div>
+    </div>
+
+    <div id="more-sheet" class="bottom-sheet" hidden>
+        <div class="bottom-sheet-backdrop" id="more-sheet-backdrop"></div>
+        <div class="bottom-sheet-panel bottom-sheet-panel-short">
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <div class="sheet-header">
+                <h3>Mais opções</h3>
+                <button type="button" class="modal-close" id="more-sheet-close" aria-label="Fechar">&times;</button>
+            </div>
+            <div class="more-actions">
+                <button type="button" class="more-action-btn theme-toggle-btn theme-toggle-trigger" id="theme-toggle" aria-label="Ativar modo escuro" aria-pressed="false">
+                    <span id="theme-toggle-label">Modo escuro</span>
+                    <span class="theme-toggle-state" id="theme-toggle-state">Desligado</span>
+                </button>
+                <button type="button" class="more-action-btn" id="more-export">Exportar planilha</button>
+                <p class="more-sync" id="more-sync">Conectando...</p>
+            </div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Navegação principal">
+        <button type="button" class="bottom-nav-item active" data-tab="home">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+            <span>Início</span>
+        </button>
+        <button type="button" class="bottom-nav-item" data-tab="table">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 4v16"/></svg>
+            <span>Tabela</span>
+        </button>
+        <button type="button" class="bottom-nav-fab" id="fab-add" aria-label="Adicionar unidade">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        </button>
+        <button type="button" class="bottom-nav-item" data-tab="filters">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>
+            <span>Filtros</span>
+        </button>
+        <button type="button" class="bottom-nav-item" data-tab="more">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="19" r="1.5" fill="currentColor"/></svg>
+            <span>Mais</span>
+        </button>
+    </nav>
 
     <div id="add-unit-modal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 id="modal-title">Adicionar Unidade</h2>
-                <button id="modal-close-btn" class="modal-close">&times;</button>
+                <div>
+                    <h2 id="modal-title">Adicionar Unidade</h2>
+                    <p class="modal-subtitle">Informe os números recebidos da unidade</p>
+                </div>
+                <button type="button" id="modal-close-btn" class="modal-close" aria-label="Fechar">&times;</button>
             </div>
             <form id="add-unit-form">
                 <div class="modal-body">
                     <input type="hidden" id="unit-id-hidden">
 
                     <div class="form-group">
-                        <label>Selecione uma Unidade</label>
+                        <label for="unit-template">Unidade da rede</label>
                         <select id="unit-template" class="form-select">
-                            <option value="">-- Ou preencha manualmente abaixo --</option>
+                            <option value="">Selecionar unidade ou preencher manualmente</option>
                             <optgroup label="SPAs">
                                 <option value="spa-alvorada">SPA ALVORADA</option>
                                 <option value="spa-coroado">SPA COROADO</option>
@@ -149,14 +454,14 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Nome da Unidade</label>
+                        <label for="unit-name">Nome da unidade</label>
                         <input type="text" id="unit-name" class="form-input" placeholder="Ex: HPS 28 de Agosto"
                             required />
                         <small id="name-feedback"></small>
                     </div>
 
                     <div class="form-group">
-                        <label>Categoria</label>
+                        <label for="unit-category">Categoria</label>
                         <select id="unit-category" class="form-select" required>
                             <option value="HPS">HPS</option>
                             <option value="HPSC">HPSC</option>
@@ -170,16 +475,13 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Inventário de Leitos <span class="hint">(Clique no X para excluir)</span></label>
+                        <label>Inventário de leitos</label>
                         <div id="bed-inventory-inputs"></div>
-                        <button type="button" id="add-bed-input" class="add-sub-bed-btn"
-                            style="margin-top:16px; border-style:solid;">
-                            + Adicionar Leito
-                        </button>
+                        <button type="button" id="add-bed-input" class="add-sub-bed-btn">Adicionar tipo de leito</button>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="btn-save">Salvar Alterações</button>
+                    <button type="submit" class="btn-save">Salvar alterações</button>
                 </div>
             </form>
         </div>
