@@ -29,15 +29,11 @@
 
         const THEME_STORAGE_KEY = "consolida-theme";
 
-        function getPreferredTheme() {
-            const saved = localStorage.getItem(THEME_STORAGE_KEY);
-            if (saved === "dark" || saved === "light") return saved;
-            return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        }
-
-        function applyTheme(theme) {
+        function applyTheme(theme, remember = false) {
             document.documentElement.setAttribute("data-theme", theme);
-            localStorage.setItem(THEME_STORAGE_KEY, theme);
+            if (remember) {
+                localStorage.setItem(THEME_STORAGE_KEY, theme);
+            }
             const meta = document.getElementById("theme-color-meta");
             if (meta) meta.content = theme === "dark" ? "#0b1210" : "#004D40";
             const isDark = theme === "dark";
@@ -55,10 +51,10 @@
 
         function toggleTheme() {
             const current = document.documentElement.getAttribute("data-theme") || "light";
-            applyTheme(current === "dark" ? "light" : "dark");
+            applyTheme(current === "dark" ? "light" : "dark", true);
         }
 
-        applyTheme(getPreferredTheme());
+        applyTheme("light");
 
         // Templates de unidades pré-cadastradas
         const templatesUnidades = {
@@ -653,7 +649,7 @@
         function openMoreSheet() {
             const sync = document.getElementById("sync-status").textContent;
             document.getElementById("more-sync").textContent = sync;
-            applyTheme(document.documentElement.getAttribute("data-theme") || getPreferredTheme());
+            applyTheme(document.documentElement.getAttribute("data-theme") || "light");
             document.getElementById("more-sheet").hidden = false;
         }
 

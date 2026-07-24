@@ -1567,10 +1567,8 @@
            MOBILE: Cards de Unidade Premium
            ============================================ */
         @media (max-width: 600px) {
-            /* Content area mais compacto */
             .content-area {
-                padding: 12px;
-                padding-bottom: 70px;
+                padding: 0 12px 96px;
             }
 
             /* Grid com menos gap */
@@ -1883,12 +1881,34 @@
         .bottom-nav { display: none; }
 
         @media (max-width: 768px) {
+            body {
+                overflow-x: hidden;
+                overflow-y: auto;
+                height: auto;
+                min-height: 100dvh;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .main-wrapper {
+                overflow: visible;
+                height: auto;
+                min-height: 100dvh;
+            }
+
+            .content-area {
+                overflow: visible;
+                flex: none;
+                padding: 0 12px 100px;
+                -webkit-overflow-scrolling: touch;
+            }
+
             .top-header {
                 display: grid;
                 grid-template-columns: 44px minmax(0, 1fr) 44px;
                 align-items: center;
                 column-gap: 8px;
-                min-height: 68px;
+                min-height: 56px;
+                position: static;
             }
 
             body.view-table .top-header {
@@ -1924,8 +1944,8 @@
             }
 
             .header-logo {
-                height: 50px;
-                max-height: 52px;
+                height: 44px;
+                max-height: 46px;
                 max-width: 100%;
                 margin: 0;
             }
@@ -1955,11 +1975,11 @@
 
             .mobile-section-title {
                 display: block;
-                font-size: 26px;
+                font-size: 22px;
                 font-weight: 800;
                 color: var(--text-primary);
                 line-height: 1.15;
-                padding: 4px 0 12px;
+                padding: 8px 0 10px;
             }
 
             .list-section-header {
@@ -2035,19 +2055,13 @@
                 cursor: pointer;
             }
 
-            .content-area {
-                padding: 0 12px 100px;
-            }
-
             .mobile-sticky-bar {
-                position: sticky;
-                top: 0;
-                z-index: 40;
-                background: var(--bg-body);
-                padding: 10px 0 8px;
-                margin: 0 -12px;
-                padding-left: 12px;
-                padding-right: 12px;
+                position: static;
+                top: auto;
+                z-index: auto;
+                background: transparent;
+                padding: 0 0 8px;
+                margin: 0;
             }
 
             .summary-bar {
@@ -2056,7 +2070,7 @@
             }
 
             .summary-item {
-                padding: 12px;
+                padding: 10px;
                 border-radius: 12px;
                 gap: 8px;
             }
